@@ -49,6 +49,7 @@ Crosslinks.grid.JsonGrid = function (config) {
     if (Crosslinks.config.modxversion === "2") {
         this.fieldColumns.push({
             width: 50,
+            fixed: true,
             menuDisabled: true,
             renderer: this.actionsColumnRenderer.bind(this)
         });

@@ -58,7 +58,8 @@ Crosslinks.grid.Links = function (config) {
                 scope: this
             },
             menuDisabled: true,
-            width: 30
+            width: 68,
+            fixed: true
         }],
         tbar: [{
             text: _('crosslinks.link_create'),

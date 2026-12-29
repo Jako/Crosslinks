@@ -1,25 +1,26 @@
 <?php
 /**
- * Resolves install statistics
+ * Resolve install statistics
  *
  * @package crosslinks
  * @subpackage build
  *
  * @var array $options
- * @var xPDOObject $object
  * @var xPDOTransport $transport
  */
 
 $url = 'https://treehillstudio.com/extras/package/statistics';
 $params = [];
 
-/** @var xPDO $modx */
-$modx =& $object->xpdo;
+/** @var modX $modx */
+$modx = $transport->xpdo;
+
+$success = true;
+
 $c = $modx->newQuery('transport.modTransportPackage');
-$c->where(
-    [
-        'workspace' => 1,
-        "(SELECT
+$c->where([
+    'workspace' => 1,
+    "(SELECT
             `signature`
             FROM {$modx->getTableName('transport.modTransportPackage')} AS `latestPackage`
             WHERE `latestPackage`.`package_name` = `modTransportPackage`.`package_name`
@@ -30,14 +31,11 @@ $c->where(
                 IF(`release` = '' OR `release` = 'ga' OR `release` = 'pl','z',`release`) DESC,
                 `latestPackage`.`release_index` DESC
                 LIMIT 1,1) = `modTransportPackage`.`signature`",
-    ]
-);
-$c->where(
-    [
-        'modTransportPackage.signature:LIKE' => $options['namespace'] . '-%',
-        'modTransportPackage.installed:IS NOT' => null
-    ]
-);
+]);
+$c->where([
+    'modTransportPackage.signature:LIKE' => $options['namespace'] . '-%',
+    'modTransportPackage.installed:IS NOT' => null
+]);
 $c->limit(1);
 
 /** @var modTransportPackage $oldPackage */
@@ -75,9 +73,8 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
 
 $params = [
     'name' => $options['namespace'],
-    'url' => $modx->getOption('SERVER_NAME', $_SERVER, 'unknown'),
-    'ip' => $modx->getOption('SERVER_ADDR', $_SERVER, 'unknown'),
-    'host' => $modx->getOption('HTTP_HOST', $_SERVER, 'unknown'),
+    'uuid' => $modx->uuid ?? 'unknown',
+    'host' => $modx->getOption('http_host', null, 'unknown'),
     'php_version' => phpversion(),
     'modx_version' => $modxVersion,
     'manager_lang' => $managerLang,
@@ -94,10 +91,10 @@ $curl = curl_init();
 if ($curl) {
     curl_setopt($curl, CURLOPT_URL, $url);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 120);
+    curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 5);
     curl_setopt($curl, CURLOPT_POST, true);
     curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($params));
-    curl_setopt($curl, CURLOPT_TIMEOUT, 120);
+    curl_setopt($curl, CURLOPT_TIMEOUT, 5);
 
     $response = curl_exec($curl);
     $responseInfo = curl_getinfo($curl);
@@ -105,4 +102,4 @@ if ($curl) {
     curl_close($curl);
 }
 
-return true;
+return $success;

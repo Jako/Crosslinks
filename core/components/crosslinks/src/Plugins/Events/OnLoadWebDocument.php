@@ -14,14 +14,14 @@ class OnLoadWebDocument extends Plugin
     {
         $contexts = $this->crosslinks->getOption('enabledContexts');
         if ($contexts) {
-            $contexts = explode(',', $contexts);
+            $contexts = array_map('trim', explode(',', $contexts));
             if (!in_array($this->modx->context->key, $contexts)) {
                 return;
             }
         }
         $templates = $this->crosslinks->getOption('enabledTemplates');
         if ($templates) {
-            $templates = explode(',', $templates);
+            $templates = array_map('trim', explode(',', $templates));
             if (!in_array($this->modx->resource->get('template'), $templates)) {
                 return;
             }

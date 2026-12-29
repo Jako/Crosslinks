@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "sass:meta";
+
 $treehillstudio-color: #cbd842;
 $red: #be0000;
 $primary: #00948e;
@@ -18,6 +21,14 @@ $primary: #00948e;
   .x-toolbar-right-row {
     .x-form-filter-clear {
       margin-right: 1px;
+    }
+  }
+}
+
+.modx-grid {
+  .x-grid-cell-icons {
+    .x-grid3-cell-inner {
+      padding-right: 5px;
     }
   }
 }
@@ -100,6 +111,20 @@ $primary: #00948e;
   padding: 6px;
 }
 
+.x-grid-editor {
+  .x-form-check-wrap {
+    line-height: 34px;
+    background: #f0f0f0;
+    .x-form-cb-label {
+      &:before {
+        left: 0;
+        top: 10px;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
 .treehillstudio_about {
   cursor: pointer;
   height: 40px;
@@ -116,10 +141,10 @@ $primary: #00948e;
 
 .treehillstudio_window {
   a {
-    color: darken($treehillstudio-color, 10);
+    color: color.adjust($treehillstudio-color, $lightness: -10%);
     text-decoration: none;
     &:hover {
-      color: darken($treehillstudio-color, 25);
+      color: color.adjust($treehillstudio-color, $lightness: -25%);
     }
   }
 }
@@ -139,7 +164,7 @@ $primary: #00948e;
   z-index: 10;
   &:before,
   &:after {
-    border: 5px solid mix(#000000, $red, 15);
+    border: 5px solid color.adjust($red, $lightness: -15%);
     content: '';
     display: block;
     position: absolute;
@@ -182,4 +207,4 @@ $primary: #00948e;
   }
 }
 
-@import 'modx3';
+@include meta.load-css('modx3');

@@ -1,6 +1,6 @@
 Crosslinks.grid.JsonGrid = function (config) {
     config = config || {};
-    this.ident = config.ident || 'jsongrid-mecitem' + Ext.id();
+    this.ident = 'crosslinks-jsongrid-' + Ext.id();
     this.hiddenField = new Ext.form.TextArea({
         name: config.hiddenName || config.name,
         hidden: true
@@ -49,12 +49,13 @@ Crosslinks.grid.JsonGrid = function (config) {
     if (Crosslinks.config.modxversion === "2") {
         this.fieldColumns.push({
             width: 50,
+            fixed: true,
             menuDisabled: true,
             renderer: this.actionsColumnRenderer.bind(this)
         });
     }
     Ext.applyIf(config, {
-        id: this.ident + '-json-grid',
+        id: this.ident,
         fields: this.fieldNames,
         autoHeight: true,
         store: new Ext.data.JsonStore({
@@ -79,7 +80,7 @@ Crosslinks.grid.JsonGrid = function (config) {
             }
         }
     });
-    Crosslinks.grid.JsonGrid.superclass.constructor.call(this, config)
+    Crosslinks.grid.JsonGrid.superclass.constructor.call(this, config);
 };
 Ext.extend(Crosslinks.grid.JsonGrid, MODx.grid.LocalGrid, {
     getMenu: function () {

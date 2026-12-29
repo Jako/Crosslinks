@@ -10,6 +10,10 @@
   margin-right: 1px;
 }
 
+.modx-grid .x-grid-cell-icons .x-grid3-cell-inner {
+  padding-right: 5px;
+}
+
 .modx-grid-small .x-grid3-cell-inner {
   padding: 8px 5px 8px 5px;
 }
@@ -66,6 +70,16 @@
   padding: 6px;
 }
 
+.x-grid-editor .x-form-check-wrap {
+  line-height: 34px;
+  background: #f0f0f0;
+}
+.x-grid-editor .x-form-check-wrap .x-form-cb-label:before {
+  left: 0;
+  top: 10px;
+  font-size: 14px;
+}
+
 .treehillstudio_about {
   cursor: pointer;
   height: 40px;
@@ -81,11 +95,11 @@
 }
 
 .treehillstudio_window a {
-  color: #b2bf28;
+  color: rgb(69.9277605779%, 75.092879257%, 15.4953560372%);
   text-decoration: none;
 }
 .treehillstudio_window a:hover {
-  color: #77801a;
+  color: rgb(46.7698658411%, 50.2244582043%, 10.3637770898%);
 }
 
 .home-panel.debug {
@@ -101,7 +115,7 @@
   z-index: 10;
 }
 .ribbon:before, .ribbon:after {
-  border: 5px solid #a20000;
+  border: 5px solid rgb(44.5098039216%, 0%, 0%);
   content: "";
   display: block;
   position: absolute;
@@ -133,7 +147,7 @@
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
   color: #ffffff;
   display: block;
-  font: 700 18px/1 "Lato", sans-serif;
+  font: 700 18px / 1 "Lato", sans-serif;
   padding: 15px 0;
   position: absolute;
   text-align: center;

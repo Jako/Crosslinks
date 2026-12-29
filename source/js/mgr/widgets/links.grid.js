@@ -1,5 +1,6 @@
 Crosslinks.grid.Links = function (config) {
     config = config || {};
+    this.ident = 'crosslinks-links-' + Ext.id();
     this.buttonColumnTpl = new Ext.XTemplate('<tpl for=".">'
         + '<tpl if="action_buttons !== null">'
         + '<ul class="action-buttons">'
@@ -11,20 +12,19 @@ Crosslinks.grid.Links = function (config) {
         + '</tpl>', {
         compiled: true
     });
-    this.ident = 'crosslinks-links' + Ext.id();
     Ext.applyIf(config, {
         id: this.ident + '-crosslinks-grid-links',
         url: Crosslinks.config.connectorUrl,
         baseParams: {
             action: 'mgr/link/getlist'
         },
-        autosave: true,
-        save_action: 'mgr/link/updatefromgrid',
         fields: ['id', 'text', 'resource', 'pagetitle', 'parameter'],
         autoHeight: true,
         paging: true,
         remoteSort: true,
         autoExpandColumn: 'text',
+        autosave: true,
+        save_action: 'mgr/link/updatefromgrid',
         showActionsColumn: false,
         columns: [{
             header: _('crosslinks.link_text'),
@@ -58,12 +58,14 @@ Crosslinks.grid.Links = function (config) {
                 scope: this
             },
             menuDisabled: true,
-            width: 30
+            width: 68,
+            fixed: true
         }],
         tbar: [{
             text: _('crosslinks.link_create'),
             cls: 'primary-button',
-            handler: this.createLink
+            handler: this.createLink,
+            scope: this
         }, '->', {
             xtype: 'textfield',
             id: this.ident + '-crosslinks-filter-search',
@@ -102,7 +104,7 @@ Crosslinks.grid.Links = function (config) {
             }
         }]
     });
-    Crosslinks.grid.Links.superclass.constructor.call(this, config)
+    Crosslinks.grid.Links.superclass.constructor.call(this, config);
 };
 Ext.extend(Crosslinks.grid.Links, MODx.grid.Grid, {
     windows: {},
@@ -212,27 +214,25 @@ Ext.extend(Crosslinks.grid.Links, MODx.grid.Grid, {
         this.getBottomToolbar().changePage(1);
         this.refresh();
     },
-    buttonColumnRenderer: function () {
-        var values = {
-            action_buttons: [
-                {
-                    className: 'update',
-                    icon: 'pencil-square-o',
-                    text: _('crosslinks.link_update')
-                },
-                {
-                    className: 'duplicate',
-                    icon: 'clone',
-                    text: _('crosslinks.link_duplicate')
-                },
-                {
-                    className: 'remove',
-                    icon: 'trash-o',
-                    text: _('crosslinks.link_remove')
-                }
-            ]
-        };
-        return this.buttonColumnTpl.apply(values);
+    buttonColumnRenderer: function (value, metaData) {
+    metaData.css = 'x-grid-cell-icons';
+        var b = [];
+        b.push({
+            className: 'update',
+            icon: 'pencil-square-o',
+            text: _('crosslinks.link_update')
+        }, {
+            className: 'duplicate',
+            icon: 'clone',
+            text: _('crosslinks.link_duplicate')
+        }, {
+            className: 'remove',
+            icon: 'trash-o',
+            text: _('crosslinks.link_remove')
+        });
+        return this.buttonColumnTpl.apply({
+            action_buttons: b
+        });
     },
     onClick: function (e) {
         var t = e.getTarget();
@@ -261,7 +261,7 @@ Ext.reg('crosslinks-grid-links', Crosslinks.grid.Links);
 
 Crosslinks.window.CreateUpdateLink = function (config) {
     config = config || {};
-    this.ident = config.ident || 'culink' + Ext.id();
+    this.ident = 'crosslinks-link-create-update-' + Ext.id();
     Ext.applyIf(config, {
         id: this.ident,
         url: Crosslinks.config.connectorUrl,

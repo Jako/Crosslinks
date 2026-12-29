@@ -2,7 +2,7 @@
 /**
  * Crosslinks
  *
- * Copyright 2018-2022 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2018-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package crosslinks
  * @subpackage classfile

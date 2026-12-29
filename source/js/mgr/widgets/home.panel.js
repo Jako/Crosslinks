@@ -25,7 +25,7 @@ Crosslinks.panel.Home = function (config) {
                 afterrender: function () {
                     this.getEl().select('img').on('click', function () {
                         var msg = '<span style="display: inline-block; text-align: center"><img src="' + Crosslinks.config.assetsUrl + 'img/mgr/treehill-studio.png" srcset="' + Crosslinks.config.assetsUrl + 'img/mgr/treehill-studio@2x.png 2x" alt="Treehill Studio"><br>' +
-                            '&copy; 2018-2022 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
+                            '&copy; 2018-2026 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
                         Ext.Msg.show({
                             title: _('crosslinks') + ' ' + Crosslinks.config.version,
                             msg: msg,
@@ -73,7 +73,7 @@ Ext.reg('crosslinks-panel-hometab', Crosslinks.panel.HomeTab);
 
 Crosslinks.panel.Overview = function (config) {
     config = config || {};
-    this.ident = 'crosslinks-panel-overview' + Ext.id();
+    this.ident = 'crosslinks-panel-overview-' + Ext.id();
     this.panelOverviewTabs = [{
         xtype: 'crosslinks-panel-hometab',
         title: _('crosslinks.links'),
@@ -99,8 +99,8 @@ Crosslinks.panel.Overview = function (config) {
                 };
             },
             autoScroll: true,
-            deferredRender: false,
-            forceLayout: true,
+            deferredRender: true,
+            forceLayout: false,
             defaults: {
                 layout: 'form',
                 autoHeight: true,

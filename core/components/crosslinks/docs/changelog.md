@@ -2,8 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.3.1] - 2026-12-29
+
+### Changed
+
+- Don't expose server paths in the manager page options
+
+### Fixed
+
+- Don't create links inside MODX tags, HTML tags, HTML comments, scripts, styles and textareas
+- Don't treat tags like `article` as the disabled tag `a`
+- Prefer the longest link text, if link texts overlap
+- Create links for link texts starting or ending with a punctuation mark
+- Don't allow duplicate link texts when a link is updated
+- Clear the resource cache when a link is created, updated or removed
+- Use the right default chunk for the links
+- Don't create links to missing, deleted or unpublished resources
+- Show missing resources in the grid
+- Allow spaces in the enabled contexts setting
+- Fix deprecation notices with PHP 8.1+
+- Show the right version in the manager
 
 ## [1.3.0] - 2022-02-02
 

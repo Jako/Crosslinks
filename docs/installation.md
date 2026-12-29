@@ -8,10 +8,10 @@ it in there.
 If you can't access the MODX Extras Repository in your MODX installation, you
 can manually install Crosslinks.
 
-* Download the transport package from [MODX Extras](https://modx.com/extras/package/crosslinksofterms) (or one of the pre built transport packages in [_packages](https://github.com/Jako/Crosslinks/tree/master/_packages))
+* Download the transport package from [MODX Extras](https://extras.modx.com/package/crosslinks) (or one of the pre built transport packages in [_packages](https://github.com/Jako/Crosslinks/tree/master/_packages))
 * Upload the zip file to your MODX installation's `core/packages` folder or upload it manually in the MODX Package Manager.
 * In the MODX Manager, navigate to the Package Manager page, and select 'Search locally for packages' from the dropdown button.
-* Crosslinks should now show up in the list of available packages. Click the corresponding 'Install' button and follow instructions to complete the installation.
+* Crosslinks should now show up in the list of available packages. Click the corresponding 'Install' button and follow the instructions to complete the installation.
 
 ## Build it from source
 
@@ -22,6 +22,7 @@ repository of Crosslinks contains a
 to build that package locally. Use this option, if you want to debug Crosslinks 
 and/or contribute bugfixes and enhancements. 
 
-If you want to run the unit tests, you have to rename the file
+If you want to run the unit tests, you have to copy the file
 `test/properties.sample.inc.php` to `test/properties.inc.php` and change the
-values in that file (if needed).
+values in that file (if needed). The tests use a MODX installation, set the
+environment variable `MODX_CONFIG_CORE` to the path of its `config.core.php`.

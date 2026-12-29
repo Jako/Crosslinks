@@ -37,7 +37,7 @@ class CrosslinksLinkGetListProcessor extends ObjectGetListProcessor
     {
         $ta = $object->toArray('', false, true);
 
-        $parameter = json_decode($ta['parameter'], true);
+        $parameter = json_decode((string)$ta['parameter'], true);
         $parameterArray = [];
         $i = 1;
         if ($parameter) {
@@ -51,7 +51,9 @@ class CrosslinksLinkGetListProcessor extends ObjectGetListProcessor
             }
         }
         $ta['parameter'] = ($parameterArray) ? json_encode($parameterArray) : '';
-        $ta['pagetitle'] = $ta['resource_pagetitle'] . ' (' . $ta['resource_id'] . ')';
+        $ta['pagetitle'] = ($ta['resource_id'])
+            ? $ta['resource_pagetitle'] . ' (' . $ta['resource_id'] . ')'
+            : $this->modx->lexicon('crosslinks.link_resource_missing', ['id' => $ta['resource']]);
         return $ta;
     }
 }
